@@ -67,6 +67,14 @@ h2{font-family:var(--serif);font-weight:700;font-size:clamp(1.7rem,4vw,2.4rem);c
 .project .go{font-weight:700;color:var(--wine);border-bottom:2px solid var(--wine)}
 .project ul{list-style:none;margin:0;padding:0;border-top:2px solid var(--wine)}
 .project li{padding:.7rem 0;border-bottom:1px solid var(--sand-deep)}
+.project+.project{margin-top:1.5rem}
+.project.alt{background:var(--wine);color:var(--rose);border-radius:120px 28px 28px 28px}
+.project.alt:hover{background:var(--wine-deep);color:var(--rose)}
+.project.alt .tag,.project.alt .go{color:var(--blush)}
+.project.alt h3{color:var(--blush)}
+.project.alt .go{border-bottom-color:var(--blush)}
+.project.alt ul{border-top-color:var(--rose)}
+.project.alt li{border-bottom-color:rgba(244,211,218,.3)}
 
 /* footer */
 footer{margin-top:clamp(3rem,7vw,5rem);background:var(--wine-deep);color:var(--rose);padding:3rem 0 2.5rem}
@@ -80,6 +88,7 @@ footer p{margin:0}
 @media (max-width:760px){
   .about,.project{grid-template-columns:1fr}
   .project{border-radius:22px 70px 22px 22px}
+  .project.alt{border-radius:70px 22px 22px 22px}
   .nav{flex-direction:column;gap:.6rem;align-items:flex-start}
   .hero{border-radius:22px 22px 22px 70px}
 }
@@ -133,6 +142,20 @@ footer p{margin:0}
         <li>Swim, bike, run and overall</li>
         <li>Men, women or all athletes</li>
         <li>Rankings and yearly trends</li>
+      </ul>
+    </a>
+    <a class="project alt" href="/valkvidi/">
+      <div>
+        <span class="tag">Web app</span>
+        <h3>Valkvíði: Decide for me</h3>
+        <p>Can’t make up your mind? Type in your question and your options, and let chance choose for you. Handy for dinner plans, weekend trips or which race to sign up for next.</p>
+        <span class="go">Help me decide →</span>
+      </div>
+      <ul>
+        <li>Add as many options as you like</li>
+        <li>Fair, truly random pick</li>
+        <li>Pick again if you don’t like the answer</li>
+        <li>Works on phone and computer</li>
       </ul>
     </a>
   </section>
