@@ -37,7 +37,7 @@ minima:
 # Extra tabs in the page header, after the site's own pages
 # (copy of minima's nav include in _includes/nav-items.html adds these)
 extra_nav:
-  - title: "IM70.3"
+  - title: "IM70.3 stats"
     url: "/him-stats/"
   - title: "Nöfn"
     url: "/nofn/"
