@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nöfn: Icelandic name explorer | Brynja Dögg Sigurpálsdóttir</title>
+<meta name="description" content="Search every approved Icelandic given name: how many people have it, what it means, and a random name generator. Ask in plain English or Icelandic.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;1,9..144,500&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --wine:#6b1523;--wine-deep:#4a0e18;--rose:#f4d3da;--blush:#fae8ec;
+  --sand:#f3e8d8;--sand-deep:#e8d9c2;--ink:#3a1a20;--mut:#6e4c52;
+  --serif:"Fraunces",Georgia,"Times New Roman",serif;
+  --sans:"DM Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--sand);color:var(--ink);font-family:var(--sans);font-size:1.0625rem;line-height:1.6}
+a{color:var(--wine);text-underline-offset:3px}
+:focus-visible{outline:3px solid var(--wine);outline-offset:3px;border-radius:2px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 1.5rem}
+.nav{display:flex;justify-content:space-between;align-items:center;padding:1.4rem 0}
+.brand{font-family:var(--serif);font-weight:700;font-size:1.2rem;color:var(--wine);text-decoration:none}
+.nav ul{display:flex;gap:1.6rem;list-style:none;margin:0;padding:0}
+.nav ul a{text-decoration:none;font-weight:500;padding:.2rem 0;border-bottom:2px solid transparent}
+.nav ul a:hover,.nav ul a[aria-current]{border-bottom-color:var(--wine)}
+
+.hero{background:var(--wine);color:var(--rose);border-radius:28px 28px 28px 120px;padding:clamp(2rem,6vw,4rem) clamp(1.5rem,6vw,4rem) clamp(2.5rem,6vw,4.5rem);position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;right:-90px;top:-90px;width:300px;height:300px;border-radius:50%;background:var(--wine-deep)}
+.hero>*{position:relative;z-index:1}
+.hero h1{font-family:var(--serif);font-weight:700;font-size:clamp(2.6rem,8vw,4.6rem);line-height:1;margin:0 0 1rem;color:var(--blush)}
+.hero p{max-width:38rem;margin:0 0 1.6rem;font-size:1.15rem}
+.ask{display:flex;gap:.6rem;max-width:44rem}
+.ask input{flex:1;min-width:0;font:inherit;padding:.8rem 1.2rem;border-radius:999px;border:2px solid var(--rose);background:var(--blush);color:var(--ink)}
+.ask input::placeholder{color:var(--mut)}
+.btn{font:inherit;font-weight:700;cursor:pointer;padding:.75rem 1.4rem;border-radius:999px;border:2px solid var(--wine);background:var(--wine);color:var(--blush);text-decoration:none;white-space:nowrap}
+.btn:hover{background:var(--wine-deep);border-color:var(--wine-deep)}
+.btn.light{background:var(--rose);color:var(--wine);border-color:var(--rose)}
+.btn.light:hover{background:var(--blush)}
+.btn.line{background:transparent;color:var(--wine)}
+.btn.line:hover{background:var(--rose)}
+.examples{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1rem}
+.examples button{font:inherit;font-size:.9rem;cursor:pointer;padding:.3rem .9rem;border-radius:999px;border:1px solid rgba(244,211,218,.5);background:transparent;color:var(--rose)}
+.examples button:hover{background:rgba(244,211,218,.15)}
+
+h2{font-family:var(--serif);font-weight:700;color:var(--wine);font-size:1.5rem;margin:0 0 1rem}
+.panel{margin-top:2rem}
+.filters{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:.9rem 1rem;background:var(--blush);border-radius:22px;padding:1.3rem 1.4rem}
+.filters label{display:flex;flex-direction:column;gap:.25rem;font-size:.8rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--wine)}
+.filters select,.filters input{font:inherit;font-size:1rem;text-transform:none;letter-spacing:0;font-weight:400;color:var(--ink);background:#fff;border:1px solid var(--sand-deep);border-radius:10px;padding:.45rem .6rem;width:100%}
+.len{display:flex;gap:.4rem;align-items:center}
+.len span{font-weight:400;text-transform:none}
+.reset{align-self:end}
+
+.understood{margin:1rem 0 0;color:var(--mut);font-size:.95rem;min-height:1.5em}
+.understood b{color:var(--ink)}
+
+.grid2{display:grid;grid-template-columns:1fr 1.3fr;gap:1.5rem;margin-top:1.5rem;align-items:start}
+.card{background:var(--rose);border-radius:28px 90px 28px 28px;padding:1.8rem 2rem;position:sticky;top:1rem}
+.card .tag{font-size:.8rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--wine)}
+.card .nm{font-family:var(--serif);font-weight:700;font-size:clamp(2.4rem,6vw,3.6rem);color:var(--wine);line-height:1.05;margin:.3rem 0 .6rem;word-break:break-word}
+.card .meaning{font-size:1.15rem;margin:0 0 .4rem}
+.card .src{font-size:.85rem;color:var(--mut);margin:0 0 1rem}
+.card dl{display:grid;grid-template-columns:auto 1fr;gap:.2rem 1rem;margin:0 0 1.3rem;border-top:2px solid var(--wine);padding-top:.8rem}
+.card dt{color:var(--mut)}
+.card dd{margin:0;font-weight:700;font-variant-numeric:tabular-nums}
+.rand{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center}
+.rand .letter{display:flex;gap:.4rem;align-items:center}
+.rand input[type=text]{font:inherit;width:3.2rem;text-align:center;padding:.55rem .3rem;border-radius:12px;border:2px solid var(--wine);background:#fff;color:var(--ink)}
+.weight{display:flex;gap:.4rem;align-items:center;font-size:.9rem;margin-top:.8rem;color:var(--ink)}
+.empty{color:var(--mut)}
+
+.count{font-size:1.1rem;margin:0 0 .8rem}
+.count b{font-family:var(--serif);font-size:1.6rem;color:var(--wine)}
+.list{display:flex;flex-wrap:wrap;gap:.45rem;list-style:none;margin:0;padding:0}
+.list button{font:inherit;cursor:pointer;display:flex;gap:.45rem;align-items:baseline;padding:.35rem .85rem;border-radius:999px;border:1px solid var(--sand-deep);background:#fff;color:var(--ink)}
+.list button:hover{border-color:var(--wine);background:var(--blush)}
+.list button[aria-pressed=true]{background:var(--wine);color:var(--blush);border-color:var(--wine)}
+.list small{color:var(--mut);font-variant-numeric:tabular-nums;font-size:.8rem}
+.list button[aria-pressed=true] small{color:var(--rose)}
+.more{margin-top:1rem}
+
+footer{margin-top:4rem;background:var(--wine-deep);color:var(--rose);padding:2.5rem 0}
+footer a{color:var(--blush)}
+footer p{margin:0 0 .6rem;max-width:46rem;font-size:.92rem}
+
+@media (max-width:760px){
+  .grid2{grid-template-columns:1fr}
+  .card{position:static;border-radius:22px 60px 22px 22px}
+  .nav{flex-direction:column;gap:.6rem;align-items:flex-start}
+  .hero{border-radius:22px 22px 22px 70px}
+  .ask{flex-direction:column}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav class="nav" aria-label="Main">
+    <a class="brand" href="/">Brynja Dögg</a>
+    <ul>
+      <li><a href="/about/">About</a></li>
+      <li><a href="/ironman-stats/">Triathlon</a></li>
+      <li><a href="/valkvidi/">Valkvíði</a></li>
+      <li><a href="/nofn/" aria-current="page">Nöfn</a></li>
+    </ul>
+  </nav>
+
+  <header class="hero">
+    <h1>Nöfn</h1>
+    <p>Every approved Icelandic given name: how many people have it and what it means. Ask in plain English or Icelandic, or use the filters below.</p>
+    <form class="ask" id="askForm" role="search">
+      <label for="q" class="sr" style="position:absolute;left:-9999px">Ask about names</label>
+      <input id="q" type="search" autocomplete="off" placeholder="e.g. 5 letter girl names starting with S">
+      <button class="btn light" type="submit">Search</button>
+    </form>
+    <div class="examples" aria-label="Example questions">
+      <button type="button">5 letter girl names starting with S</button>
+      <button type="button">most common first names for boys</button>
+      <button type="button">rare second names ending in ey</button>
+      <button type="button">random boy name starting with K</button>
+      <button type="button">sjaldgæf kvenmannsnöfn sem byrja á Á</button>
+      <button type="button">what does Brynja mean</button>
+    </div>
+  </header>
+
+  <section class="panel" aria-labelledby="fh">
+    <h2 id="fh">Filters</h2>
+    <form class="filters" id="filters">
+      <label>Gender
+        <select id="f-gender">
+          <option value="">Any</option><option value="f">Female</option>
+          <option value="m">Male</option><option value="n">Gender-neutral</option>
+        </select>
+      </label>
+      <label>Used as
+        <select id="f-pos">
+          <option value="">First or second name</option>
+          <option value="first">First name</option><option value="second">Second name</option>
+        </select>
+      </label>
+      <label>Starts with <input id="f-start" type="text" autocomplete="off"></label>
+      <label>Ends with <input id="f-end" type="text" autocomplete="off"></label>
+      <label>Contains <input id="f-has" type="text" autocomplete="off"></label>
+      <label>Letters
+        <span class="len"><input id="f-min" type="number" min="1" max="20" placeholder="min" aria-label="Minimum letters"><span>to</span><input id="f-max" type="number" min="1" max="20" placeholder="max" aria-label="Maximum letters"></span>
+      </label>
+      <label>How common
+        <select id="f-pop">
+          <option value="">Any</option>
+          <option value="common">Common (100+ people)</option>
+          <option value="mid">In between (11–99)</option>
+          <option value="rare">Rare (1–10)</option>
+          <option value="used">Used by anyone (1+)</option>
+          <option value="unused">Nobody has it</option>
+        </select>
+      </label>
+      <label>Sort
+        <select id="f-sort">
+          <option value="desc">Most common first</option>
+          <option value="asc">Least common first</option>
+          <option value="az">A to Ö</option>
+          <option value="short">Shortest first</option>
+        </select>
+      </label>
+      <button class="btn line reset" type="button" id="reset">Clear all</button>
+    </form>
+    <p class="understood" id="understood" aria-live="polite"></p>
+  </section>
+
+  <div class="grid2">
+    <aside class="card" id="card" aria-live="polite">
+      <span class="tag">Pick a name</span>
+      <div class="nm" id="c-name">?</div>
+      <p class="meaning" id="c-meaning">Click any name in the list, or draw one at random.</p>
+      <p class="src" id="c-src"></p>
+      <dl id="c-stats" hidden>
+        <dt>Gender</dt><dd id="c-gender"></dd>
+        <dt>As first name</dt><dd id="c-first"></dd>
+        <dt>As second name</dt><dd id="c-second"></dd>
+      </dl>
+      <div class="rand">
+        <button class="btn" type="button" id="rand">Random name</button>
+        <span class="letter">
+          <button class="btn line" type="button" id="randL">Random starting with</button>
+          <input type="text" id="letter" maxlength="3" aria-label="Starting letter" placeholder="S">
+        </span>
+      </div>
+      <label class="weight"><input type="checkbox" id="weighted"> Favour common names</label>
+      <p class="src" style="margin:.6rem 0 0">Random names are drawn from the list on the right, so your filters apply.</p>
+    </aside>
+
+    <section aria-labelledby="rh">
+      <h2 id="rh" style="position:absolute;left:-9999px">Matching names</h2>
+      <p class="count" id="count" aria-live="polite"></p>
+      <ul class="list" id="list"></ul>
+      <button class="btn line more" type="button" id="more" hidden>Show more</button>
+    </section>
+  </div>
+</div>
+
+<footer>
+  <div class="wrap">
+    <p>Counts are the number of people registered with each name as first or second given name in 2026, from <a href="https://www.skra.is/gogn/thjodskrargattin/hversu-vinsaelt-er-nafnid/">Þjóðskrá</a>. The list of names is the approved names register (Mannanafnaskrá) from <a href="https://island.is/leit-i-mannanafnaskra">island.is</a>, so names that are not in the register, such as many foreign names, are missing.</p>
+    <p>Meanings marked “from Wiktionary” come from <a href="https://en.wiktionary.org/">Wiktionary</a> (CC BY-SA 4.0). All other meanings were written by AI and have not been checked, so treat them as a rough guide.</p>
+    <p><a href="/">← Back to the blog</a></p>
+  </div>
+</footer>
+
+<script>
+(() => {
+const $ = id => document.getElementById(id);
+const coll = new Intl.Collator("is");
+const lc = s => s.toLocaleLowerCase("is");
+const fmt = n => n.toLocaleString("en-US");
+const GENDER = {f: "Female", m: "Male", n: "Gender-neutral", fm: "Female or male"};
+const SRC = ["Meaning from Wiktionary", "Meaning written by AI, not verified", "Meaning unknown"];
+const POP = {common: [100, Infinity], mid: [11, 99], rare: [1, 10], used: [1, Infinity], unused: [0, 0]};
+const POP_LABEL = {common: "common (100+ people)", mid: "in between (11–99 people)", rare: "rare (1–10 people)", used: "used by anyone", unused: "nobody has it"};
+const PAGE = 240;
+
+let DATA = [], BY_NAME = new Map(), results = [], shown = 0, current = null, limit = 0;
+
+const F = {gender: $("f-gender"), pos: $("f-pos"), start: $("f-start"), end: $("f-end"),
+           has: $("f-has"), min: $("f-min"), max: $("f-max"), pop: $("f-pop"), sort: $("f-sort")};
+
+function state() {
+  return {gender: F.gender.value, pos: F.pos.value, start: lc(F.start.value.trim()),
+          end: lc(F.end.value.trim()), has: lc(F.has.value.trim()),
+          min: +F.min.value || 0, max: +F.max.value || 0, pop: F.pop.value, sort: F.sort.value};
+}
+function setState(s) {
+  F.gender.value = s.gender || ""; F.pos.value = s.pos || ""; F.start.value = s.start || "";
+  F.end.value = s.end || ""; F.has.value = s.has || ""; F.min.value = s.min || "";
+  F.max.value = s.max || ""; F.pop.value = s.pop || ""; F.sort.value = s.sort || "desc";
+}
+const count = (r, pos) => pos === "first" ? r[2] : pos === "second" ? r[3] : r[2] + r[3];
+
+function filter(s) {
+  const [lo, hi] = POP[s.pop] || [0, Infinity];
+  const out = DATA.filter(r => {
+    const n = r.lname, len = r.len;
+    if (s.gender && !(r[1] === s.gender || (r[1] === "fm" && s.gender !== "n"))) return false;
+    if (s.start && !n.startsWith(s.start)) return false;
+    if (s.end && !n.endsWith(s.end)) return false;
+    if (s.has && !n.includes(s.has)) return false;
+    if (s.min && len < s.min) return false;
+    if (s.max && len > s.max) return false;
+    const c = count(r, s.pos);
+    return c >= lo && c <= hi;
+  });
+  const cmp = {
+    desc: (a, b) => count(b, s.pos) - count(a, s.pos) || coll.compare(a[0], b[0]),
+    asc: (a, b) => count(a, s.pos) - count(b, s.pos) || coll.compare(a[0], b[0]),
+    az: (a, b) => coll.compare(a[0], b[0]),
+    short: (a, b) => a.len - b.len || coll.compare(a[0], b[0]),
+  }[s.sort] || ((a, b) => 0);
+  return out.sort(cmp);
+}
+
+function describe(s, n) {
+  const g = {f: "female", m: "male", n: "gender-neutral"}[s.gender];
+  const parts = [];
+  if (g) parts.push(g);
+  if (s.pos) parts.push(`as ${s.pos} name`);
+  if (s.start) parts.push(`starts with “${s.start.toLocaleUpperCase("is")}”`);
+  if (s.end) parts.push(`ends with “${s.end}”`);
+  if (s.has) parts.push(`contains “${s.has}”`);
+  if (s.min && s.min === s.max) parts.push(`${s.min} letters`);
+  else if (s.min && s.max) parts.push(`${s.min}–${s.max} letters`);
+  else if (s.min) parts.push(`at least ${s.min} letters`);
+  else if (s.max) parts.push(`at most ${s.max} letters`);
+  if (s.pop) parts.push(POP_LABEL[s.pop]);
+  if (limit) parts.push(`top ${limit}`);
+  return parts.length ? "Showing names that are: <b>" + parts.map(esc).join("</b> · <b>") + "</b>" : "Showing all names.";
+}
+
+function esc(t) { return String(t).replace(/[&<>"]/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c])); }
+
+function run() {
+  const s = state();
+  results = filter(s);
+  if (limit) results = results.slice(0, limit);
+  shown = 0;
+  $("list").innerHTML = "";
+  $("understood").innerHTML = describe(s, results.length);
+  $("count").innerHTML = results.length
+    ? `<b>${fmt(results.length)}</b> ${results.length === 1 ? "name" : "names"} found`
+    : `<b>0</b> names found. Try fewer filters.`;
+  renderMore();
+}
+
+function renderMore() {
+  const pos = F.pos.value, frag = document.createDocumentFragment();
+  for (const r of results.slice(shown, shown + PAGE)) {
+    const li = document.createElement("li"), b = document.createElement("button");
+    b.type = "button"; b.dataset.name = r[0];
+    b.setAttribute("aria-pressed", current === r ? "true" : "false");
+    b.innerHTML = `${esc(r[0])} <small>${fmt(count(r, pos))}</small>`;
+    b.title = `${fmt(count(r, pos))} people`;
+    li.append(b); frag.append(li);
+  }
+  $("list").append(frag);
+  shown = Math.min(shown + PAGE, results.length);
+  $("more").hidden = shown >= results.length;
+  $("more").textContent = `Show more (${fmt(results.length - shown)} left)`;
+}
+
+function show(r, how) {
+  current = r;
+  document.querySelectorAll(".list button[aria-pressed=true]").forEach(b => b.setAttribute("aria-pressed", "false"));
+  const btn = [...document.querySelectorAll(".list button")].find(b => b.dataset.name === r[0]);
+  if (btn) btn.setAttribute("aria-pressed", "true");
+  document.querySelector("#card .tag").textContent = how || "Name";
+  $("c-name").textContent = r[0];
+  $("c-meaning").textContent = r[4] || "We don’t know what this name means.";
+  $("c-src").textContent = r[4] ? SRC[r[5]] : "";
+  $("c-gender").textContent = GENDER[r[1]];
+  $("c-first").textContent = fmt(r[2]) + (r[2] === 1 ? " person" : " people");
+  $("c-second").textContent = fmt(r[3]) + (r[3] === 1 ? " person" : " people");
+  $("c-stats").hidden = false;
+  if (matchMedia("(max-width:760px)").matches) $("card").scrollIntoView({behavior: "smooth", block: "start"});
+}
+
+function drawRandom() {
+  if (!results.length) {
+    document.querySelector("#card .tag").textContent = "No names match";
+    $("c-name").textContent = "–";
+    $("c-meaning").textContent = "No names match these filters. Try removing one.";
+    $("c-src").textContent = ""; $("c-stats").hidden = true;
+    return;
+  }
+  const pos = F.pos.value;
+  let pick;
+  if ($("weighted").checked) {
+    const total = results.reduce((t, r) => t + count(r, pos), 0);
+    if (total > 0) {
+      let x = Math.random() * total;
+      pick = results.find(r => (x -= count(r, pos)) < 0);
+    }
+  }
+  pick = pick || results[Math.floor(Math.random() * results.length)];
+  show(pick, "Random name");
+}
+
+/* ---------- plain-language question parser (English and Icelandic) ---------- */
+const L = "\\p{L}";
+const W = (re) => new RegExp(`(?<!${L})(?:${re})(?!${L})`, "u");
+const NUM = {one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8, nine: 9, ten: 10, eleven: 11, twelve: 12,
+  "tveggja": 2, "þriggja": 3, "fjögurra": 4, "fimm": 5, "sex": 6, "sjö": 7, "átta": 8, "níu": 9, "tíu": 10, "ellefu": 11, "tólf": 12};
+const LETTERS = "(?:letters?|characters?|chars?|stafa|stafir|stafi|stafs)";
+
+function parse(text) {
+  let q = " " + lc(text).replace(/[?!.,;:()]/g, " ").replace(/[„“”"']/g, "") + " ";
+  const s = {sort: "desc"};
+  let random = false, lookup = null, lim = 0;
+  const take = (re, fn) => { const m = q.match(re); if (m) { fn(m); q = q.replace(m[0], " "); return true; } return false; };
+
+  // number words in front of "letters"/"stafa" become digits
+  q = q.replace(new RegExp(`(?<!${L})(${Object.keys(NUM).join("|")})(?=[\\s-]*${LETTERS})`, "gu"), m => NUM[m]);
+
+  // looking up one name: "what does Brynja mean", "hvað þýðir Brynja", "how many are called Anna"
+  take(new RegExp(`(?:what does|what is the meaning of|meaning of|merking(?:in)? (?:nafnsins )?|hvað þýðir|how many (?:people )?(?:are )?(?:called|named)|hvað heita margir|hve margir heita|hversu margir heita)\\s+(${L}+)`, "u"),
+       m => lookup = m[1]);
+
+  // length
+  take(new RegExp(`(\\d+)\\s*(?:-|–|to|and|til|og)\\s*(\\d+)[\\s-]*${LETTERS}`, "u"), m => { s.min = +m[1]; s.max = +m[2]; }) ||
+  take(new RegExp(`(?:at least|minimum|min|minnst|a\\.m\\.k\\.|amk)\\s*(\\d+)[\\s-]*${LETTERS}?`, "u"), m => s.min = +m[1]) ||
+  take(new RegExp(`(?:more than|longer than|over|fleiri en|lengri en|yfir)\\s*(\\d+)[\\s-]*${LETTERS}?`, "u"), m => s.min = +m[1] + 1) ||
+  take(new RegExp(`(?:at most|maximum|max|up to|mest|í mesta lagi)\\s*(\\d+)[\\s-]*${LETTERS}?`, "u"), m => s.max = +m[1]) ||
+  take(new RegExp(`(?:fewer than|less than|shorter than|under|færri en|styttri en|undir)\\s*(\\d+)[\\s-]*${LETTERS}?`, "u"), m => s.max = +m[1] - 1) ||
+  take(new RegExp(`(\\d+)[\\s-]*${LETTERS}`, "u"), m => { s.min = s.max = +m[1]; });
+  if (!s.min && !s.max) {
+    if (W("short|stutt" + L + "*").test(q)) s.max = 4;
+    else if (W("long|löng" + L + "*|langt|langa").test(q)) s.min = 9;
+  }
+
+  // top N
+  take(W(`(?:top|the|first|fyrstu)?\\s*(\\d+)(?=\\s+(?:most|algengustu|vinsælustu|rarest|least|sjaldgæfustu))`), m => lim = +m[1]) ||
+  take(W(`top\\s*(\\d+)`), m => lim = +m[1]);
+
+  // start / end / contains
+  take(new RegExp(`(?:starting|starts|start|beginning|begins|begin)\\s+with\\s+(?:the\\s+)?(?:letters?\\s+)?(${L}+)`, "u"), m => s.start = m[1]) ||
+  take(new RegExp(`(?:byrja${L}*|hefj${L}*|hefst)\\s+á\\s+(?:stöfunum\\s+|stafnum\\s+)?(${L}+)`, "u"), m => s.start = m[1]) ||
+  take(new RegExp(`(?<!${L})(${L})[\\s-]+(?:names|nöfn)`, "u"), m => s.start = m[1]);
+  take(new RegExp(`(?:ending|ends|end)\\s+(?:in|with)\\s+-?(${L}+)`, "u"), m => s.end = m[1]) ||
+  take(new RegExp(`(?:enda${L}*)\\s+á\\s+-?(${L}+)`, "u"), m => s.end = m[1]);
+  take(new RegExp(`(?:containing|contains?|with the letters?|inniheld${L}*|með stafnum|með stöfunum)\\s+(${L}+)`, "u"), m => s.has = m[1]);
+
+  // first or second name (before gender, so "middle" isn't mistaken)
+  if (W("first names?|first|fyrsta nafn|fyrsta|fyrra nafn|fyrra|eiginnafn|eiginnöfn|fornafn|fornöfn").test(q)) s.pos = "first";
+  if (W("second names?|second|middle names?|middle|millinafn|millinöfn|annað nafn|seinna nafn|seinna|seinni").test(q)) s.pos = "second";
+
+  // gender
+  const fem = W("female|females|feminine|girls?|girl's|wom[ae]n|women's|ladies|lady|daughters?|kvk|kven" + L + "*|stelp" + L + "*|stúlk" + L + "*|dætur|dóttur").test(q);
+  const mal = W("male|males|masculine|boys?|boy's|m[ae]n|men's|sons?|kk|karl" + L + "*|dreng" + L + "*|strák" + L + "*|pilt" + L + "*|syni|sonur").test(q);
+  const neu = W("neutral|gender-neutral|unisex|kynhlutlaus" + L + "*|hlutlaus" + L + "*").test(q);
+  if (neu) s.gender = "n"; else if (fem && !mal) s.gender = "f"; else if (mal && !fem) s.gender = "m";
+
+  // how common
+  if (W("least common|least popular|least used|rarest|sjaldgæfust" + L + "*|óalgengust" + L + "*|fæstir").test(q)) { s.sort = "asc"; s.pop = "used"; }
+  else if (W("most common|most popular|most used|algengust" + L + "*|vinsælust" + L + "*|flestir").test(q)) { s.sort = "desc"; if (!lim) lim = 20; }
+  else if (W("unused|nobody|no one|not used|never used|ónotuð" + L + "*|enginn|engin|ekki notuð" + L + "*").test(q)) s.pop = "unused";
+  else if (W("rare|unusual|uncommon|unique|sjaldgæf" + L + "*|óalgeng" + L + "*|fátíð" + L + "*|óvenjuleg" + L + "*").test(q)) s.pop = "rare";
+  else if (W("common|popular|frequent|usual|normal|algeng" + L + "*|vinsæl" + L + "*|venjuleg" + L + "*").test(q)) s.pop = "common";
+
+  if (W("alphabetical|alphabetically|a-z|a to z|stafrófsröð" + L + "*").test(q)) s.sort = "az";
+  if (W("shortest|stysta|stystu").test(q)) s.sort = "short";
+  if (W("random|randomly|pick|suggest|surprise|af handahófi|handahóf" + L + "*|veldu|stingdu|eitthvað|eitthvert").test(q)) random = true;
+
+  // a single word that is a name on its own: look it up
+  const words = q.trim().split(/\s+/);
+  if (!lookup && words.length === 1 && BY_NAME.has(words[0])) lookup = words[0];
+
+  return {s, random, lookup, lim};
+}
+
+function ask(text, push = true) {
+  if (!text.trim()) return;
+  const {s, random, lookup, lim} = parse(text);
+  if (push) history.replaceState(null, "", "?q=" + encodeURIComponent(text));
+  if (lookup && BY_NAME.has(lc(lookup))) {
+    const r = BY_NAME.get(lc(lookup));
+    limit = 0; setState({sort: "desc", start: lc(r[0])}); run();
+    show(r, "Name");
+    $("understood").innerHTML = `Looking up <b>${esc(r[0])}</b>.`;
+    return;
+  }
+  if (lookup) { $("understood").innerHTML = `“${esc(lookup)}” is not in the approved names register.`; }
+  limit = lim; setState(s); run();
+  if (random) drawRandom();
+  else if (results.length) show(results[0], s.sort === "asc" ? "Least common match" : s.sort === "desc" ? "Most common match" : "First match");
+}
+
+/* ---------- wiring ---------- */
+$("askForm").addEventListener("submit", e => { e.preventDefault(); ask($("q").value); });
+document.querySelectorAll(".examples button").forEach(b => b.addEventListener("click", () => { $("q").value = b.textContent; ask(b.textContent); }));
+$("filters").addEventListener("input", () => { limit = 0; run(); });
+$("filters").addEventListener("submit", e => e.preventDefault());
+$("reset").addEventListener("click", () => { limit = 0; setState({}); $("q").value = ""; history.replaceState(null, "", location.pathname); run(); });
+$("more").addEventListener("click", renderMore);
+$("list").addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b) return;
+  show(BY_NAME.get(lc(b.dataset.name)), "Name");
+});
+$("rand").addEventListener("click", drawRandom);
+const randLetter = () => {
+  const l = $("letter").value.trim();
+  if (!l) { $("letter").focus(); return; }
+  limit = 0; F.start.value = l; run(); drawRandom();
+};
+$("randL").addEventListener("click", randLetter);
+$("letter").addEventListener("keydown", e => { if (e.key === "Enter") randLetter(); });
+
+fetch("names.json").then(r => r.json()).then(rows => {
+  DATA = rows.map(r => Object.assign(r, {lname: lc(r[0]), len: [...r[0].replace(/[\s-]/g, "")].length}));
+  DATA.forEach(r => BY_NAME.set(r.lname, r));
+  const q = new URLSearchParams(location.search).get("q");
+  if (q) { $("q").value = q; ask(q, false); } else run();
+}).catch(() => { $("count").textContent = "Could not load the names. Please reload the page."; });
+})();
+</script>
+</body>
+</html>
