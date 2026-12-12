@@ -34,6 +34,12 @@ minima:
     #   icon: x-twitter
     #   url: "https://x.com/yourhandle"
 
+# Extra tabs in the page header, after the site's own pages
+# (copy of minima's nav include in _includes/nav-items.html adds these)
+extra_nav:
+  - title: "IM70.3"
+    url: "/him-stats/"
+
 # =============================================
 # PLUGINS (required for GitHub Pages)
 # =============================================
