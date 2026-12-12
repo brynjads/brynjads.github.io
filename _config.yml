@@ -39,6 +39,8 @@ minima:
 extra_nav:
   - title: "IM70.3"
     url: "/him-stats/"
+  - title: "Nöfn"
+    url: "/nofn/"
 
 # =============================================
 # PLUGINS (required for GitHub Pages)
