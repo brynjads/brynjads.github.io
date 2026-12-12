@@ -58,6 +58,16 @@ h2{font-family:var(--serif);font-weight:700;font-size:clamp(1.7rem,4vw,2.4rem);c
 .topics li{padding:1rem 0;border-bottom:1px solid var(--sand-deep)}
 .topics strong{display:block;font-family:var(--serif);font-size:1.2rem;color:var(--wine)}
 
+/* projects */
+.project{display:grid;grid-template-columns:1.3fr 1fr;gap:clamp(1.5rem,4vw,3rem);align-items:center;background:var(--rose);border-radius:28px 120px 28px 28px;padding:clamp(1.8rem,5vw,3.5rem);color:var(--ink);text-decoration:none}
+.project:hover{color:var(--ink);background:var(--blush)}
+.project .tag{display:inline-block;font-size:.8rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--wine);margin-bottom:.6rem}
+.project h3{font-family:var(--serif);font-weight:700;font-size:clamp(1.5rem,3.5vw,2.1rem);color:var(--wine);margin:0 0 .8rem;line-height:1.15}
+.project p{margin:0 0 1.2rem;max-width:32rem}
+.project .go{font-weight:700;color:var(--wine);border-bottom:2px solid var(--wine)}
+.project ul{list-style:none;margin:0;padding:0;border-top:2px solid var(--wine)}
+.project li{padding:.7rem 0;border-bottom:1px solid var(--sand-deep)}
+
 /* footer */
 footer{margin-top:clamp(3rem,7vw,5rem);background:var(--wine-deep);color:var(--rose);padding:3rem 0 2.5rem}
 footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1.5rem}
@@ -68,7 +78,8 @@ footer .name{font-family:var(--serif);font-size:1.3rem;font-weight:700;color:var
 footer p{margin:0}
 
 @media (max-width:760px){
-  .about{grid-template-columns:1fr}
+  .about,.project{grid-template-columns:1fr}
+  .project{border-radius:22px 70px 22px 22px}
   .nav{flex-direction:column;gap:.6rem;align-items:flex-start}
   .hero{border-radius:22px 22px 22px 70px}
 }
@@ -106,6 +117,24 @@ footer p{margin:0}
       <li><strong>AI and big data</strong>Machine learning, statistics and data analysis.</li>
       <li><strong>Triathlon</strong>Training, racing and the numbers behind both.</li>
     </ul>
+  </section>
+
+  <section id="projects">
+    <h2>Projects</h2>
+    <a class="project" href="/ironman-stats/">
+      <div>
+        <span class="tag">Interactive dashboard</span>
+        <h3>Ironman Race Explorer</h3>
+        <p>Every full-distance Ironman since 2010, side by side. Compare races by best or average swim, bike, run and overall times, for men, women or everyone, and see how they change with field size and over the years.</p>
+        <span class="go">Open the dashboard →</span>
+      </div>
+      <ul>
+        <li>Best or average times</li>
+        <li>Swim, bike, run and overall</li>
+        <li>Men, women or all athletes</li>
+        <li>Rankings and yearly trends</li>
+      </ul>
+    </a>
   </section>
 
 </div>
